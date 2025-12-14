@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-gradient-start: #0a0a0a;
+  --bg-gradient-end: #1e1b4b;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --accent: #6366f1;
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+.dark {
+  --bg-gradient-start: #0a0a0a;
+  --bg-gradient-end: #1e1b4b;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --accent: #6366f1;
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+.light {
+  --bg-gradient-start: #f8fafc;
+  --bg-gradient-end: #e2e8f0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #64748b;
+  --accent: #4f46e5;
+  --card-bg: rgba(0, 0, 0, 0.03);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--accent);
+  white-space: nowrap;
+  animation: typewriter 4s steps(40) 1s forwards, blink 1s infinite;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.floating-hearts {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Light mode text visibility fix */
+.light {
+  --bg-gradient-start: #f8fafc;
+  --bg-gradient-end: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --accent: #4f46e5;
+  --card-bg: rgba(0, 0, 0, 0.12);
+}
+
+.light .glass-card {
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #0f172a;
+}
+
+.light h1, .light h2, .light h3, .light p, .light span {
+  color: #0f172a !important;
+}
+
+.light .text-gray-300, .light .text-gray-400 {
+  color: #475569 !important;
+}
+
+/* Desktop theme toggle - hide on mobile */
+@media (min-width: 769px) {
+  .mobile-theme-toggle {
+    display: none !important;
+  }
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  /* Hide desktop theme toggle on mobile */
+  .theme-toggle {
+    display: none !important;
+  }
+  
+  /* Mobile-specific theme toggle */
+  .mobile-theme-toggle {
+    display: block !important;
+    position: fixed !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    z-index: 9999 !important;
+    background: var(--card-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 50px !important;
+    padding: 0.5rem 1rem !important;
+    color: var(--text-primary) !important;
+    cursor: pointer !important;
+    backdrop-filter: blur(10px) !important;
+    font-size: 1rem !important;
+  }
+  
+  /* Continue buttons move to bottom */
+  .fixed[class*="right-"][class*="top-"] {
+    bottom: 1rem !important;
+    right: 50% !important;
+    top: auto !important;
+    transform: translateX(50%) !important;
+  }
+  
+  .glass-card {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.875rem !important;
+  }
+  
+  /* Add bottom padding to prevent button overlap */
+  .section {
+    padding-bottom: 5rem !important;
+  }
+  
+  /* Hide emojis on mobile */
+  .fixed.inset-0.pointer-events-none {
+    display: none !important;
+  }
+  
+  /* Smooth animations only */
+  * {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
+  
+  /* Disable heavy animations */
+  [class*="animate-glow"],
+  [style*="animation"] {
+    animation: none !important;
+  }
+}
